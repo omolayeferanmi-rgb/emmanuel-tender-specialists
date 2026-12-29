@@ -33,18 +33,43 @@ if (scoreCalc) {
   });
 }
 
-// Scrolling line: draws itself down the page as you scroll, like a tail.
+// Flowing scroll line: a smooth curve the full height of the page,
+// drawn in as you scroll so it tails you down.
 (function () {
+  var svg = document.querySelector('.scroll-line');
   var path = document.getElementById('scroll-path');
-  if (!path) return;
-  var len = path.getTotalLength();
-  path.style.strokeDasharray = len;
-  function draw() {
+  if (!svg || !path) return;
+  function build() {
+    var W = document.documentElement.clientWidth;
+    var H = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.height = H + 'px';
+    var pts = [];
+    var turns = Math.max(4, Math.round(H / 900));
+    for (var i = 0; i <= turns; i++) {
+      var y = (H / turns) * i;
+      var x = i === 0 ? W * 0.82 : (i % 2 === 0 ? W * 0.82 : W * 0.16);
+      pts.push([x, y]);
+    }
+    var d = 'M' + pts[0][0] + ',' + (pts[0][1] - 40);
+    for (var j = 1; j < pts.length; j++) {
+      var p0 = pts[j - 1], p1 = pts[j];
+      var my = (p0[1] + p1[1]) / 2;
+      d += ' C' + p0[0] + ',' + my + ' ' + p1[0] + ',' + my + ' ' + p1[0] + ',' + p1[1];
+    }
+    path.setAttribute('d', d);
+    var len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    draw(len);
+  }
+  function draw(len) {
+    len = len || path.getTotalLength();
     var max = document.documentElement.scrollHeight - window.innerHeight;
     var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    path.style.strokeDashoffset = len * (1 - (0.04 + 0.96 * p));
+    path.style.strokeDashoffset = len * (1 - (0.03 + 0.97 * p));
   }
-  window.addEventListener('scroll', draw, { passive: true });
-  window.addEventListener('resize', draw);
-  draw();
+  window.addEventListener('scroll', function () { draw(); }, { passive: true });
+  window.addEventListener('resize', build);
+  window.addEventListener('load', build);
+  build();
 })();
