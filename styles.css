@@ -231,3 +231,15 @@ footer{background:#241a12}
 .turn-btn{display:block;margin:1rem auto 0;font:inherit;font-weight:700;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:.55rem 1.4rem;cursor:pointer}
 .turn-btn:hover{background:var(--ink);color:#fff}
 @media(max-width:880px){.hero-art{min-height:500px}.stack{height:440px}}
+
+/* inner-page heroes: full-bleed background photo, text over it */
+.page-hero{position:relative;display:block;overflow:hidden;border-bottom:none;
+  padding:clamp(4.5rem,9vw,7rem) max(1.25rem,calc((100% - 1120px)/2));isolation:isolate}
+.page-hero .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;z-index:-2}
+.page-hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(100deg,rgba(20,14,8,.88) 30%,rgba(20,14,8,.62) 62%,rgba(160,25,8,.45))}
+.page-hero h1{color:#fff;max-width:20ch}
+.page-hero .lead{color:#f0e6d8}
+.page-hero .kicker{color:#ffb59d}
+.page-hero .btn-line{border-color:#fff;color:#fff;background:transparent}
+.page-hero .btn-line:hover{background:#fff;color:#171717}
