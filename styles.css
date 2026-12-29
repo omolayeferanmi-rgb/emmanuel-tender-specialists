@@ -184,3 +184,32 @@ footer a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.site-header nav,.menu-btn,.header-cta,footer,.wa-float,.cta-band,.scroll-line,.hero-img{display:none!important}.site-header{position:static}}
+
+/* --- Emmanuel identity: distinct from the reference design --- */
+body{background:#f7f3ec}
+.site-header{background:#f7f3ec;border-bottom:3px solid var(--red)}
+.hero,.page-hero{background:linear-gradient(160deg,#f7f3ec 55%,#efe3d3)}
+.section{background:transparent}
+.section.tint{background:#efe7da}
+h2{position:relative;padding-left:1.1rem}
+h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;border-radius:3px;background:var(--red)}
+.section.dark h2::before{background:#f2b79b}
+.cards .card{background:#fff;color:var(--ink);border:1px solid #e3d9c8;border-left:6px solid var(--red);border-top:1px solid #e3d9c8;border-radius:6px;box-shadow:0 6px 18px rgba(60,40,10,.06)}
+.cards .card h3{color:var(--ink)}
+.cards .card p{color:var(--muted)}
+.cards .card .card-no{color:var(--red)}
+.cards .card .card-link{color:var(--red-text)}
+.cards .card:hover{background:#fffdf8;border-color:var(--red);transform:translateY(-3px)}
+.card{transition:transform .18s ease,border-color .18s ease}
+.btn{border-radius:10px}
+.sector-links a{border-radius:10px}
+.doc-card{border-radius:10px}
+.cta-band{background:#171717}
+.cta-band h2{color:#fff}
+.cta-band p{color:#d9d9d9}
+.cta-band .btn-dark{background:var(--red);border-color:var(--red);color:#fff}
+.cta-band .btn-dark:hover{background:#fff;border-color:#fff;color:#171717}
+footer{background:#241a12}
+.scroll-line path{stroke:#e8a37c}
+.kicker{letter-spacing:.22em}
+.hero h1 .gold-word{color:var(--red);background:linear-gradient(transparent 78%,#f6d9c8 78%)}
