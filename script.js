@@ -161,3 +161,25 @@ if (scoreCalc) {
     setInterval(turn, 3400);
   }
 })();
+
+/* Lead form -> email via FormSubmit (no backend on GitHub Pages) */
+(function(){
+  var form=document.getElementById('lead-form');
+  if(!form)return;
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var note=document.getElementById('form-note');
+    var data={_subject:'New tender enquiry from the website'};
+    new FormData(form).forEach(function(v,k){data[k]=v});
+    note.textContent='Sending…';
+    fetch('https://formsubmit.co/ajax/omolayeferanmi@gmail.com',{
+      method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    }).then(function(r){return r.json()}).then(function(){
+      form.reset();
+      note.innerHTML='Sent. We reply within one working day. Urgent? <a href="https://wa.me/447848497078">WhatsApp us</a>.';
+    }).catch(function(){
+      note.innerHTML='That did not send. Please <a href="https://wa.me/447848497078">WhatsApp +44 7848 497078</a> or email omolayeferanmi@gmail.com.';
+    });
+  });
+})();
