@@ -126,3 +126,38 @@ if (scoreCalc) {
   window.addEventListener('load', rebuild);
   build();
 })();
+
+// Flipping tender documents: click or wait, the top sheet turns over.
+(function () {
+  var stack = document.getElementById('docStack');
+  if (!stack) return;
+  var sheets = Array.prototype.slice.call(stack.children);
+  var order = sheets.map(function (_, i) { return i; });
+  function layout() {
+    order.forEach(function (sheetIdx, pos) {
+      var el = sheets[sheetIdx];
+      el.style.zIndex = sheets.length - pos;
+      el.style.transform = 'rotate(' + (pos * 1.6 - 2) + 'deg) translate(' + pos * 10 + 'px,' + pos * 7 + 'px)';
+      el.style.opacity = pos > 3 ? '0.55' : '1';
+    });
+  }
+  var busy = false;
+  function turn() {
+    if (busy) return; busy = true;
+    var top = sheets[order[0]];
+    top.style.zIndex = sheets.length + 1;
+    top.style.transform = 'rotateY(-168deg) rotate(-3deg)';
+    setTimeout(function () {
+      order.push(order.shift());
+      layout();
+      busy = false;
+    }, 860);
+  }
+  layout();
+  stack.addEventListener('click', turn);
+  var btn = document.getElementById('turnBtn');
+  if (btn) btn.addEventListener('click', turn);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(turn, 3400);
+  }
+})();
