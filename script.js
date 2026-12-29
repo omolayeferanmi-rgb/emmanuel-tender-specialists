@@ -32,3 +32,19 @@ if (scoreCalc) {
       ' — that is where marks are being lost.';
   });
 }
+
+// Scrolling line: draws itself down the page as you scroll, like a tail.
+(function () {
+  var path = document.getElementById('scroll-path');
+  if (!path) return;
+  var len = path.getTotalLength();
+  path.style.strokeDasharray = len;
+  function draw() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    path.style.strokeDashoffset = len * (1 - (0.04 + 0.96 * p));
+  }
+  window.addEventListener('scroll', draw, { passive: true });
+  window.addEventListener('resize', draw);
+  draw();
+})();
