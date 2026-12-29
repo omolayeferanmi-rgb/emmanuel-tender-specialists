@@ -33,43 +33,96 @@ if (scoreCalc) {
   });
 }
 
-// Flowing scroll line: a smooth curve the full height of the page,
-// drawn in as you scroll so it tails you down.
+// Mobile menu
+(function () {
+  var btn = document.querySelector('.menu-btn'), nav = document.getElementById('site-nav');
+  if (!btn || !nav) return;
+  document.documentElement.classList.add('js');
+  function set(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Close' : 'Menu';
+  }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); }
+  });
+})();
+
+// Flowing line: a fine thread that runs down the side margins, sweeps across
+// between sections, and ends at the "Have a tender in mind?" band.
 (function () {
   var svg = document.querySelector('.scroll-line');
   var path = document.getElementById('scroll-path');
-  if (!svg || !path) return;
+  var main = document.querySelector('main');
+  if (!svg || !path || !main) return;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var samples = [], len = 0, shown = 0, target = 0, frame = 0;
+
   function build() {
     var W = document.documentElement.clientWidth;
-    var H = Math.max(document.documentElement.scrollHeight, window.innerHeight);
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    svg.style.height = H + 'px';
-    var pts = [];
-    var turns = Math.max(4, Math.round(H / 900));
-    for (var i = 0; i <= turns; i++) {
-      var y = (H / turns) * i;
-      var x = i === 0 ? W * 0.82 : (i % 2 === 0 ? W * 0.82 : W * 0.16);
-      pts.push([x, y]);
-    }
-    var d = 'M' + pts[0][0] + ',' + (pts[0][1] - 40);
-    for (var j = 1; j < pts.length; j++) {
-      var p0 = pts[j - 1], p1 = pts[j];
-      var my = (p0[1] + p1[1]) / 2;
-      d += ' C' + p0[0] + ',' + my + ' ' + p1[0] + ',' + my + ' ' + p1[0] + ',' + p1[1];
-    }
+    var blocks = Array.prototype.filter.call(main.children, function (el) { return !el.classList.contains('cta-band'); });
+    if (!blocks.length) return;
+    var top = function (el) { return el.getBoundingClientRect().top + window.scrollY; };
+    var start = top(blocks[0]);
+    var last = blocks[blocks.length - 1];
+    var end = top(last) + last.offsetHeight;
+    var sway = Math.min(90, W * 0.07);
+    var sides = [W * 0.70, W * 0.30]; // weave across the middle of the page
+    var side = 0, x = sides[0], y = start, d = 'M' + x + ',' + y;
+    var rise = Math.min(84, W * 0.14);
+    // Run down one margin for two sections, then glide across to the other.
+    blocks.forEach(function (el, i) {
+      var bottom = top(el) + el.offsetHeight;
+      var isLast = i === blocks.length - 1;
+      var cross = !isLast;
+      var turn = cross ? bottom - rise : bottom;
+      var span = turn - y, bend = x + (side ? sway : -sway);
+      d += ' C' + x + ',' + (y + span * 0.2) + ' ' + bend + ',' + (y + span * 0.3) + ' ' + bend + ',' + (y + span * 0.5);
+      d += ' C' + bend + ',' + (y + span * 0.7) + ' ' + x + ',' + (y + span * 0.8) + ' ' + x + ',' + turn;
+      y = turn;
+      if (cross) {
+        side = 1 - side;
+        var nx = sides[side], ny = bottom + rise;
+        d += ' C' + x + ',' + (bottom + 30) + ' ' + nx + ',' + (bottom - 30) + ' ' + nx + ',' + ny;
+        x = nx; y = ny;
+      }
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + end);
+    svg.style.height = end + 'px';
     path.setAttribute('d', d);
-    var len = path.getTotalLength();
+    len = path.getTotalLength();
+    samples = [];
+    for (var s = 0; s <= len; s += 40) samples.push([s, path.getPointAtLength(s).y]);
+    samples.push([len, end]);
     path.style.strokeDasharray = len;
-    draw(len);
+    aim();
+    shown = target;
+    paint();
   }
-  function draw(len) {
-    len = len || path.getTotalLength();
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    path.style.strokeDashoffset = len * (1 - (0.03 + 0.97 * p));
+  // Draw down to about two thirds of the screen, so the tip stays in view.
+  function aim() {
+    if (still.matches) { target = len; return; }
+    var limit = window.scrollY + window.innerHeight * 0.68;
+    var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    target = atEnd ? len : 0;
+    for (var i = 0; !atEnd && i < samples.length && samples[i][1] <= limit; i++) target = samples[i][0];
   }
-  window.addEventListener('scroll', function () { draw(); }, { passive: true });
-  window.addEventListener('resize', build);
-  window.addEventListener('load', build);
+  function paint() { path.style.strokeDashoffset = len - shown; }
+  function tick() {
+    shown += (target - shown) * 0.12;
+    if (Math.abs(target - shown) < 0.5) shown = target;
+    paint();
+    frame = shown === target ? 0 : requestAnimationFrame(tick);
+  }
+  window.addEventListener('scroll', function () {
+    aim();
+    if (!frame) frame = requestAnimationFrame(tick);
+  }, { passive: true });
+  var pending = 0;
+  function rebuild() { cancelAnimationFrame(pending); pending = requestAnimationFrame(build); }
+  if (window.ResizeObserver) new ResizeObserver(rebuild).observe(main);
+  window.addEventListener('resize', rebuild);
+  window.addEventListener('load', rebuild);
   build();
 })();
