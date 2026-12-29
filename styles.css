@@ -24,6 +24,7 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem .4
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.4rem;list-style:none;padding:0;margin-top:2.5rem}
 .steps li{border-top:3px solid var(--red);padding-top:1.2rem}.steps span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:1rem}.steps p{color:var(--muted)}
 .tint{background:var(--tint)}.sector-list{display:flex;flex-wrap:wrap;gap:.8rem;list-style:none;padding:0;margin-top:2rem}.sector-list li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.2rem;font-weight:700}
+.review-card{margin:2rem 0 1rem;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:var(--radius);padding:2rem;background:#fff;max-width:56em}.stars{color:#f5a623;font-size:1.4rem;letter-spacing:.2em;margin:0 0 1rem}.review-card blockquote{margin:0 0 1.2rem;font-size:1.2rem;line-height:1.65}.review-card figcaption{color:var(--muted)}
 .faq{max-width:52em;margin-top:2rem}.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}.faq summary{font-weight:800;cursor:pointer;font-size:1.1rem}.faq p{color:var(--muted)}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;background:var(--tint)}.contact-lines a{font-weight:800;font-size:1.15rem}.small{color:var(--muted)}
 form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;display:grid;gap:1rem}label{display:grid;gap:.35rem;font-weight:700}
