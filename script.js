@@ -173,7 +173,7 @@ if (scoreCalc) {
     new FormData(form).forEach(function(v,k){data[k]=v});
     note.textContent='Sending…';
     var ctrl=new AbortController();setTimeout(function(){ctrl.abort()},15000);
-    fetch('https://formsubmit.co/ajax/omolayeferanmi@gmail.com',{
+    fetch('https://formsubmit.co/ajax/450691fe5c4f93378e57366877f146f7',{
       method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(data),signal:ctrl.signal
     }).then(function(r){return r.json()}).then(function(){
