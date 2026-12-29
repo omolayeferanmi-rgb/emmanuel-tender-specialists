@@ -253,3 +253,12 @@ footer{background:#241a12}
   background:linear-gradient(100deg,rgba(247,243,236,.96) 42%,rgba(247,243,236,.82) 68%,rgba(247,243,236,.55))}
 .hero-photo{width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:18px;display:block;box-shadow:0 18px 40px rgba(60,40,10,.16)}
 .hero-art{min-height:0}
+
+/* consistent hero type + logo bleeding across the footer */
+.page-hero h1,.hero h1{font-family:Manrope,system-ui,sans-serif;font-size:clamp(2.25rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.12}
+footer{position:relative;overflow:hidden;isolation:isolate;padding-top:4rem}
+footer::before{content:"";position:absolute;left:50%;bottom:-38%;transform:translateX(-50%);
+  width:min(1400px,160%);aspect-ratio:907/310;z-index:-1;opacity:.16;
+  background:url("logo-white.svg") center/contain no-repeat;pointer-events:none}
+footer::after{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(ellipse at 50% 115%,rgba(217,43,18,.45),transparent 62%)}
