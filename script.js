@@ -172,9 +172,10 @@ if (scoreCalc) {
     var data={_subject:'New tender enquiry from the website'};
     new FormData(form).forEach(function(v,k){data[k]=v});
     note.textContent='Sending…';
+    var ctrl=new AbortController();setTimeout(function(){ctrl.abort()},15000);
     fetch('https://formsubmit.co/ajax/omolayeferanmi@gmail.com',{
       method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(data)
+      body:JSON.stringify(data),signal:ctrl.signal
     }).then(function(r){return r.json()}).then(function(){
       form.reset();
       note.innerHTML='Sent. We reply within one working day. Urgent? <a href="https://wa.me/447848497078">WhatsApp us</a>.';
