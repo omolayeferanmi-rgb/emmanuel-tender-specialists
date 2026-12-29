@@ -277,3 +277,4 @@ footer::before{width:min(900px,120%);bottom:-46%;opacity:.13}
 .lead-form input,.lead-form textarea{font:inherit;padding:.7rem .85rem;border:1px solid #d8cbb2;border-radius:9px;background:#fffdf8}
 .lead-form input:focus,.lead-form textarea:focus{outline:2px solid var(--red);outline-offset:1px}
 .form-note{margin:0;font-size:.9rem;color:#6b5d4f}
+.card-img{width:calc(100% + 3.4rem + 6px);margin:0 calc(-1.7rem - 6px) 1.2rem 0;margin-left:calc(-1.7rem - 6px);max-width:none}
